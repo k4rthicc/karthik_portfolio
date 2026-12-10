@@ -269,7 +269,7 @@ export function FaceCanvas({stageRef, discColor, onMood}: Props) {
       <div
         ref={hitRef}
         role="img"
-        aria-label="A cartoon portrait. Grab and stretch the face to change its expression."
+        aria-label="A cartoon portrait of Karthik. Grab and stretch his face to change his expression."
         className="absolute z-30 select-none"
       >
         {failed && (

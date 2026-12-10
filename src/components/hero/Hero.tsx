@@ -3,6 +3,7 @@
 import {useCallback, useRef, useState} from 'react';
 import {buttonVariants} from '@/components/ui/button';
 import {hero, person, strip} from '@/content/site';
+import {withBase} from '@/lib/base';
 import {cn} from '@/lib/utils';
 import {FaceCanvas, type Mood} from './FaceCanvas';
 import {faces} from './faces';
@@ -35,7 +36,7 @@ function MoodMeter({mood}: {mood: Mood}) {
 }
 
 /**
- * The Otis hero, re-dressed: a fitted one-line "HEY, I'M KARTHIK" with the stretchable face
+ * The stretchable-face hero: a fitted one-line "HEY, I'M KARTHIK" with the stretchable face
  * tucked under it, positioning copy on the left, the mood meter and the three CTAs on the right.
  */
 export function Hero() {
@@ -56,9 +57,9 @@ export function Hero() {
         </h1>
 
         <div className="relative grid flex-1 grid-cols-1 items-end gap-x-8 gap-y-8 text-left md:grid-cols-[1fr_auto_1fr]">
-          <div ref={stageRef} className="stage relative mx-auto aspect-square w-[min(100vw,580px)] md:order-2 md:w-[min(40vw,70svh)]">
+          <div ref={stageRef} className="stage relative mx-auto aspect-square w-[min(100vw,580px)] md:order-2 md:w-[min(46vw,78svh)] md:self-start">
             <p
-              className={`hint absolute top-[24%] right-[3%] rotate-6 font-serif text-[clamp(17px,1.5vw,22px)] italic md:right-[-8%] ${
+              className={`hint absolute top-[22%] right-[9%] rotate-6 font-serif text-[clamp(17px,1.5vw,22px)] italic md:right-[-8%] ${
                 mood.pulls ? 'translate-y-2 opacity-0' : ''
               }`}
             >
@@ -84,7 +85,7 @@ export function Hero() {
               {hero.ctas.map((c) => (
                 <a
                   key={c.label}
-                  href={c.href}
+                  href={withBase(c.href)}
                   download={'download' in c ? true : undefined}
                   className={cn(buttonVariants({variant: c.kind === 'primary' ? 'primary' : 'ghost', size: 'md'}))}
                 >

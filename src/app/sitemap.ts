@@ -3,6 +3,8 @@ import {projects} from '@/content/projects';
 import {SITE_URL} from '@/content/site';
 import {getPosts} from '@/lib/posts';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   return [

@@ -4,6 +4,7 @@ import {Analytics} from '@/components/Analytics';
 import {SiteHeader} from '@/components/SiteHeader';
 import {SmoothScroll} from '@/components/SmoothScroll';
 import {person, SITE_URL} from '@/content/site';
+import {withBase} from '@/lib/base';
 import {themeScript} from '@/lib/theme';
 import './globals.css';
 
@@ -45,7 +46,7 @@ export default function RootLayout({children}: {children: ReactNode}) {
       <head>
         <script dangerouslySetInnerHTML={{__html: themeScript}} />
         <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='8' fill='%232f4bf0'/><text x='8' y='11' font-size='7' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'>KA</text></svg>" />
-        <link rel="preload" as="image" href="/faces/base.webp" />
+        <link rel="preload" as="image" href={withBase('/faces/base.webp')} />
         <link rel="preconnect" href="https://api.fontshare.com" />
         <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" rel="stylesheet" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -1,6 +1,7 @@
 'use client';
 
 import {useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent, type ReactNode, type Ref} from 'react';
+import {withBase} from '@/lib/base';
 import {CONTACT, EMAIL, type ContactLink} from './content';
 
 /** Stagger delay for `.machines-rise` / `.machines-rise-panel` / `.machines-reveal-line` / `.machines-gw-letter` transitions. */
@@ -121,7 +122,7 @@ export function BrandMark() {
 export function IndexLink({link}: {link: ContactLink}) {
   return (
     <a
-      href={link.href}
+      href={withBase(link.href)}
       onClick={(e) => {
         if (link.top) toTop();
         else if (link.href === '#') e.preventDefault();
